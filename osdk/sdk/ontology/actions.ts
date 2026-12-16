@@ -1,6 +1,5 @@
-export { activateKotodamaDescriptor } from './actions/activateKotodamaDescriptor.js';
-export { deactivateSubdomain } from './actions/deactivateSubdomain.js';
-export { provisionWorkerActor } from './actions/provisionWorkerActor.js';
-export { reclassifyBlueprint } from './actions/reclassifyBlueprint.js';
-export { registerKotobaActor } from './actions/registerKotobaActor.js';
-export { validateSvelteView } from './actions/validateSvelteView.js';
+export { activateKotobaActor } from './actions/activateKotobaActor.js';
+export { auditComplianceFramework } from './actions/auditComplianceFramework.js';
+export { promoteGovernanceRole } from './actions/promoteGovernanceRole.js';
+export { registerKotodamaDescriptor } from './actions/registerKotodamaDescriptor.js';
+export { toggleEgressPermission } from './actions/toggleEgressPermission.js';

@@ -8,17 +8,23 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace deactivateSubdomain {
+export namespace registerKotodamaDescriptor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    displayName: {
-      displayName: 'DisplayName';
+    domainSlug: {
+      displayName: 'DomainSlug';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,8 +47,8 @@ export namespace deactivateSubdomain {
       nullable: false;
       type: 'string';
     };
-    extractionSuffix: {
-      displayName: 'ExtractionSuffix';
+    frameworkName: {
+      displayName: 'FrameworkName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,23 +59,35 @@ export namespace deactivateSubdomain {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    lastModified: {
+      displayName: 'LastModified';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    raciMatrixComplete: {
+      displayName: 'RaciMatrixComplete';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    isicCode: {
-      displayName: 'IsicCode';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    subdomainName: {
-      displayName: 'SubdomainName';
+    roleCount: {
+      displayName: 'RoleCount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,14 @@ export namespace deactivateSubdomain {
   };
 
   /**
-   * Sets the isActive property of a Kyber portal subdomain to false, suspending all associated descriptors, actors, workers, and views.
+   * Registers a new kotodama.jsonld governance descriptor into the ontology, validating domain slug and framework references.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly displayName: ActionParam.PrimitiveType<'string'>;
+    readonly domainSlug: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +119,19 @@ export namespace deactivateSubdomain {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly extractionSuffix: ActionParam.PrimitiveType<'string'>;
+    readonly frameworkName: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly isicCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly subdomainName: ActionParam.PrimitiveType<'string'>;
+    readonly raciMatrixComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly roleCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace deactivateSubdomain {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets the isActive property of a Kyber portal subdomain to false, suspending all associated descriptors, actors, workers, and views.
+     * Registers a new kotodama.jsonld governance descriptor into the ontology, validating domain slug and framework references.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: deactivateSubdomain.Params,
+      args: registerKotodamaDescriptor.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<deactivateSubdomain.Params>,
+      args: ReadonlyArray<registerKotodamaDescriptor.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Sets the isActive property of a Kyber portal subdomain to false, suspending all associated descriptors, actors, workers, and views.
+ * Registers a new kotodama.jsonld governance descriptor into the ontology, validating domain slug and framework references.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} displayName
+ * @param {ActionParam.PrimitiveType<"string">} domainSlug
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} extractionSuffix
+ * @param {ActionParam.PrimitiveType<"string">} frameworkName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} [isicCode]
- * @param {ActionParam.PrimitiveType<"string">} subdomainName
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [raciMatrixComplete]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} roleCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface deactivateSubdomain extends ActionDefinition<deactivateSubdomain.Signatures> {
+export interface registerKotodamaDescriptor extends ActionDefinition<registerKotodamaDescriptor.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'deactivateSubdomain';
-    description: 'Sets the isActive property of a Kyber portal subdomain to false, suspending all associated descriptors, actors, workers, and views.';
-    displayName: 'Deactivate Subdomain';
+    apiName: 'registerKotodamaDescriptor';
+    description: 'Registers a new kotodama.jsonld governance descriptor into the ontology, validating domain slug and framework references.';
+    displayName: 'Register Kotodama Descriptor';
     modifiedEntities: {
-      KyberSubdomain: {
+      KotodamaDescriptor: {
         created: true;
         modified: false;
       };
     };
-    parameters: deactivateSubdomain.ParamsDefinition;
-    rid: 'ri.action.deactivate-subdomain';
+    parameters: registerKotodamaDescriptor.ParamsDefinition;
+    rid: 'ri.action.register-kotodama-descriptor';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'deactivate-subdomain';
+    unsanitizedApiName: 'register-kotodama-descriptor';
 
-    signatures: deactivateSubdomain.Signatures;
+    signatures: registerKotodamaDescriptor.Signatures;
   };
-  apiName: 'deactivateSubdomain';
+  apiName: 'registerKotodamaDescriptor';
   type: 'action';
-  unsanitizedApiName: 'deactivate-subdomain';
+  unsanitizedApiName: 'register-kotodama-descriptor';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const deactivateSubdomain: deactivateSubdomain = {
-  apiName: 'deactivateSubdomain',
+export const registerKotodamaDescriptor: registerKotodamaDescriptor = {
+  apiName: 'registerKotodamaDescriptor',
   type: 'action',
-  unsanitizedApiName: 'deactivate-subdomain',
+  unsanitizedApiName: 'register-kotodama-descriptor',
   osdkMetadata: $osdkMetadata,
 };

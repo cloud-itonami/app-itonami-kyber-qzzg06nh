@@ -2,10 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KotodamaDescriptor } from './KotodamaDescriptor.js';
-import type { KotobaActor } from './KotobaActor.js';
-import type { CloudflareWorkerActor } from './CloudflareWorkerActor.js';
-import type { SvelteAppView } from './SvelteAppView.js';
-import type { BlueprintDefinition } from './BlueprintDefinition.js';
+import type { WorkerActor } from './WorkerActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,30 +16,36 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace KyberSubdomain {
+export namespace FunctionalDomain {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'displayName'
+    | 'domainName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'extractionSuffix'
     | 'governanceStatus'
-    | 'isActive'
     | 'isicCode'
-    | 'subdomainName'
+    | 'kotodamaPresent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'svelteAppPresent'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wranglerConfigPresent';
 
   export interface Links {
-    readonly appViews: SvelteAppView.ObjectSet;
-    readonly classifyingBlueprint: $SingleLinkAccessor<BlueprintDefinition>;
-    readonly governingDescriptors: $SingleLinkAccessor<KotodamaDescriptor>;
-    readonly kotobaActors: KotobaActor.ObjectSet;
-    readonly workerActors: CloudflareWorkerActor.ObjectSet;
+    readonly descriptors: KotodamaDescriptor.ObjectSet;
+    readonly workers: WorkerActor.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,9 +55,9 @@ export namespace KyberSubdomain {
     /**
      *   property status: active
      *
-     *   display name: 'DisplayName'
+     *   display name: 'DomainName'
      */
-    readonly displayName: $PropType['string'] | undefined;
+    readonly domainName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,21 +79,9 @@ export namespace KyberSubdomain {
     /**
      *   property status: active
      *
-     *   display name: 'ExtractionSuffix'
-     */
-    readonly extractionSuffix: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -100,9 +91,27 @@ export namespace KyberSubdomain {
     /**
      *   property status: active
      *
-     *   display name: 'SubdomainName'
+     *   display name: 'KotodamaPresent'
      */
-    readonly subdomainName: $PropType['string'] | undefined;
+    readonly kotodamaPresent: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SvelteAppPresent'
+     */
+    readonly svelteAppPresent: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -115,38 +124,44 @@ export namespace KyberSubdomain {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WranglerConfigPresent'
+     */
+    readonly wranglerConfigPresent: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<KyberSubdomain, KyberSubdomain.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<FunctionalDomain, FunctionalDomain.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KyberSubdomain.Props = keyof KyberSubdomain.Props,
-  > = $Osdk.Instance<KyberSubdomain, OPTIONS, K>;
+    K extends keyof FunctionalDomain.Props = keyof FunctionalDomain.Props,
+  > = $Osdk.Instance<FunctionalDomain, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KyberSubdomain.Props = keyof KyberSubdomain.Props,
+    K extends keyof FunctionalDomain.Props = keyof FunctionalDomain.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface KyberSubdomain extends $ObjectTypeDefinition {
+export interface FunctionalDomain extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'KyberSubdomain';
+  apiName: 'FunctionalDomain';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: KyberSubdomain.ObjectSet;
-    props: KyberSubdomain.Props;
-    linksType: KyberSubdomain.Links;
-    strictProps: KyberSubdomain.StrictProps;
+    objectSet: FunctionalDomain.ObjectSet;
+    props: FunctionalDomain.Props;
+    linksType: FunctionalDomain.Links;
+    strictProps: FunctionalDomain.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'KyberSubdomain';
-    description: 'A logical subdomain within the Kyber business portal representing a functional area such as HR, finance, legal, or supply chain management.';
-    displayName: 'Kyber Portal Subdomain';
+    apiName: 'FunctionalDomain';
+    description: 'A business-functional domain within the Kyber portal (hr, inbox, legal, marketing, production, resources, sales, scm, service, strategy, systems, tech, shell, finance, governance).';
+    displayName: 'Functional Domain';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,22 +169,25 @@ export interface KyberSubdomain extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appViews: $ObjectMetadata.Link<SvelteAppView, true>;
-      classifyingBlueprint: $ObjectMetadata.Link<BlueprintDefinition, false>;
-      governingDescriptors: $ObjectMetadata.Link<KotodamaDescriptor, false>;
-      kotobaActors: $ObjectMetadata.Link<KotobaActor, true>;
-      workerActors: $ObjectMetadata.Link<CloudflareWorkerActor, true>;
+      descriptors: $ObjectMetadata.Link<KotodamaDescriptor, true>;
+      workers: $ObjectMetadata.Link<WorkerActor, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +197,9 @@ export interface KyberSubdomain extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisplayName'
+       *   display name: 'DomainName'
        */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
+      domainName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +221,9 @@ export interface KyberSubdomain extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExtractionSuffix'
-       */
-      extractionSuffix: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,9 +233,27 @@ export interface KyberSubdomain extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SubdomainName'
+       *   display name: 'KotodamaPresent'
        */
-      subdomainName: $PropertyDef<'string', 'nullable', 'single'>;
+      kotodamaPresent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SvelteAppPresent'
+       */
+      svelteAppPresent: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,8 +266,14 @@ export interface KyberSubdomain extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WranglerConfigPresent'
+       */
+      wranglerConfigPresent: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
-    rid: 'ri.KyberSubdomain';
+    rid: 'ri.FunctionalDomain';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -251,13 +281,13 @@ export interface KyberSubdomain extends $ObjectTypeDefinition {
   };
 }
 
-export const KyberSubdomain = {
+export const FunctionalDomain = {
   type: 'object',
-  apiName: 'KyberSubdomain',
+  apiName: 'FunctionalDomain',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.KyberSubdomain',
+    rid: 'ri.FunctionalDomain',
   },
-} satisfies KyberSubdomain & { internalDoNotUseMetadata: { rid: string } } as KyberSubdomain;
+} satisfies FunctionalDomain & { internalDoNotUseMetadata: { rid: string } } as FunctionalDomain;

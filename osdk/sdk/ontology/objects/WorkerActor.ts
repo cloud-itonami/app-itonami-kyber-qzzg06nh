@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KyberSubdomain } from './KyberSubdomain.js';
+import type { FunctionalDomain } from './FunctionalDomain.js';
+import type { KyberActor } from './KyberActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +16,41 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BlueprintDefinition {
+export namespace WorkerActor {
   export type PropertyKeys =
-    | 'blueprintId'
-    | 'blueprintName'
+    | 'buildableInRepo'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'domainCategory'
+    | 'deploymentTarget'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicRev5Code'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceLines'
     | 'updatedAt'
     | 'validationDigest'
-    | 'waveNumber';
+    | 'xrpcCommandCount';
 
   export interface Links {
-    readonly classifiedSubdomains: KyberSubdomain.ObjectSet;
+    readonly domain: $SingleLinkAccessor<FunctionalDomain>;
+    readonly targetActors: KyberActor.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlueprintId'
+     *   display name: 'BuildableInRepo'
      */
-    readonly blueprintId: $PropType['string'] | undefined;
+    readonly buildableInRepo: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BlueprintName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blueprintName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +60,9 @@ export namespace BlueprintDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'DomainCategory'
+     *   display name: 'DeploymentTarget'
      */
-    readonly domainCategory: $PropType['string'] | undefined;
+    readonly deploymentTarget: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +90,21 @@ export namespace BlueprintDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsicRev5Code'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicRev5Code: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceLines'
+     */
+    readonly sourceLines: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +120,41 @@ export namespace BlueprintDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'WaveNumber'
+     *   display name: 'XrpcCommandCount'
      */
-    readonly waveNumber: $PropType['integer'] | undefined;
+    readonly xrpcCommandCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BlueprintDefinition, BlueprintDefinition.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<WorkerActor, WorkerActor.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BlueprintDefinition.Props = keyof BlueprintDefinition.Props,
-  > = $Osdk.Instance<BlueprintDefinition, OPTIONS, K>;
+    K extends keyof WorkerActor.Props = keyof WorkerActor.Props,
+  > = $Osdk.Instance<WorkerActor, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BlueprintDefinition.Props = keyof BlueprintDefinition.Props,
+    K extends keyof WorkerActor.Props = keyof WorkerActor.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BlueprintDefinition extends $ObjectTypeDefinition {
+export interface WorkerActor extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BlueprintDefinition';
+  apiName: 'WorkerActor';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BlueprintDefinition.ObjectSet;
-    props: BlueprintDefinition.Props;
-    linksType: BlueprintDefinition.Links;
-    strictProps: BlueprintDefinition.StrictProps;
+    objectSet: WorkerActor.ObjectSet;
+    props: WorkerActor.Props;
+    linksType: WorkerActor.Links;
+    strictProps: WorkerActor.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'BlueprintDefinition';
-    description: 'The top-level blueprint.edn definition that classifies the Kyber portal application within the itonami registry using ISIC Rev.5 codes.';
-    displayName: 'Blueprint Definition';
+    apiName: 'WorkerActor';
+    description: 'A Cloudflare Worker actor built on @etzhayyim/kotodama-host-sdk that handles XRPC commands, heartbeat, and firehose processing.';
+    displayName: 'Cloudflare Worker Actor';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +162,14 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      classifiedSubdomains: $ObjectMetadata.Link<KyberSubdomain, true>;
+      domain: $ObjectMetadata.Link<FunctionalDomain, false>;
+      targetActors: $ObjectMetadata.Link<KyberActor, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +178,15 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BlueprintId'
+       *   display name: 'BuildableInRepo'
        */
-      blueprintId: $PropertyDef<'string', 'nullable', 'single'>;
+      buildableInRepo: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BlueprintName'
+       *   display name: 'CanonicalTargetId'
        */
-      blueprintName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +196,9 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DomainCategory'
+       *   display name: 'DeploymentTarget'
        */
-      domainCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      deploymentTarget: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +226,21 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicRev5Code'
+       *   display name: 'OntologyVerificationState'
        */
-      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceLines'
+       */
+      sourceLines: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,11 +256,11 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WaveNumber'
+       *   display name: 'XrpcCommandCount'
        */
-      waveNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      xrpcCommandCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
-    rid: 'ri.BlueprintDefinition';
+    rid: 'ri.WorkerActor';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -239,13 +268,13 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
   };
 }
 
-export const BlueprintDefinition = {
+export const WorkerActor = {
   type: 'object',
-  apiName: 'BlueprintDefinition',
+  apiName: 'WorkerActor',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BlueprintDefinition',
+    rid: 'ri.WorkerActor',
   },
-} satisfies BlueprintDefinition & { internalDoNotUseMetadata: { rid: string } } as BlueprintDefinition;
+} satisfies WorkerActor & { internalDoNotUseMetadata: { rid: string } } as WorkerActor;

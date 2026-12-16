@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KyberSubdomain } from './KyberSubdomain.js';
+import type { KotodamaDescriptor } from './KotodamaDescriptor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,41 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace KotobaActor {
+export namespace GovernanceRole {
   export type PropertyKeys =
-    | 'actorName'
+    | 'agentPromptBound'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'crossDomainAccess'
     | 'egressPermitted'
-    | 'entityCount'
     | 'entityId'
-    | 'eventCount'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSelfContained'
-    | 'pdsEndpoint'
-    | 'reportCount'
+    | 'lastRoleChange'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'responsibilityLevel'
+    | 'roleName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostSubdomain: $SingleLinkAccessor<KyberSubdomain>;
+    readonly descriptor: $SingleLinkAccessor<KotodamaDescriptor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorName'
+     *   display name: 'AgentPromptBound'
      */
-    readonly actorName: $PropType['string'] | undefined;
+    readonly agentPromptBound: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,27 +59,21 @@ export namespace KotobaActor {
     /**
      *   property status: active
      *
+     *   display name: 'CrossDomainAccess'
+     */
+    readonly crossDomainAccess: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EntityCount'
-     */
-    readonly entityCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EventCount'
-     */
-    readonly eventCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +89,33 @@ export namespace KotobaActor {
     /**
      *   property status: active
      *
-     *   display name: 'IsSelfContained'
+     *   display name: 'LastRoleChange'
      */
-    readonly isSelfContained: $PropType['boolean'] | undefined;
+    readonly lastRoleChange: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PdsEndpoint'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pdsEndpoint: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reportCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResponsibilityLevel'
+     */
+    readonly responsibilityLevel: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoleName'
+     */
+    readonly roleName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +131,35 @@ export namespace KotobaActor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<KotobaActor, KotobaActor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<GovernanceRole, GovernanceRole.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KotobaActor.Props = keyof KotobaActor.Props,
-  > = $Osdk.Instance<KotobaActor, OPTIONS, K>;
+    K extends keyof GovernanceRole.Props = keyof GovernanceRole.Props,
+  > = $Osdk.Instance<GovernanceRole, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KotobaActor.Props = keyof KotobaActor.Props,
+    K extends keyof GovernanceRole.Props = keyof GovernanceRole.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface KotobaActor extends $ObjectTypeDefinition {
+export interface GovernanceRole extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'KotobaActor';
+  apiName: 'GovernanceRole';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: KotobaActor.ObjectSet;
-    props: KotobaActor.Props;
-    linksType: KotobaActor.Links;
-    strictProps: KotobaActor.StrictProps;
+    objectSet: GovernanceRole.ObjectSet;
+    props: GovernanceRole.Props;
+    linksType: GovernanceRole.Links;
+    strictProps: GovernanceRole.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'KotobaActor';
-    description: 'A self-contained knowledge-graph actor within the kotoba/ directory that manages entities, events, and reports stored on AT Protocol PDS records.';
-    displayName: 'Kotoba Knowledge-Graph Actor';
+    apiName: 'GovernanceRole';
+    description: 'A named governance role defined within a Kotodama descriptor, with RACI assignments and agent system prompt bindings.';
+    displayName: 'Governance Role';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +167,13 @@ export interface KotobaActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostSubdomain: $ObjectMetadata.Link<KyberSubdomain, false>;
+      descriptor: $ObjectMetadata.Link<KotodamaDescriptor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +182,15 @@ export interface KotobaActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorName'
+       *   display name: 'AgentPromptBound'
        */
-      actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      agentPromptBound: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,27 +200,21 @@ export interface KotobaActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CrossDomainAccess'
+       */
+      crossDomainAccess: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityCount'
-       */
-      entityCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EventCount'
-       */
-      eventCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +230,33 @@ export interface KotobaActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSelfContained'
+       *   display name: 'LastRoleChange'
        */
-      isSelfContained: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastRoleChange: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PdsEndpoint'
+       *   display name: 'OntologyVerificationState'
        */
-      pdsEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      reportCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResponsibilityLevel'
+       */
+      responsibilityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoleName'
+       */
+      roleName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,7 +270,7 @@ export interface KotobaActor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.KotobaActor';
+    rid: 'ri.GovernanceRole';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -252,13 +278,13 @@ export interface KotobaActor extends $ObjectTypeDefinition {
   };
 }
 
-export const KotobaActor = {
+export const GovernanceRole = {
   type: 'object',
-  apiName: 'KotobaActor',
+  apiName: 'GovernanceRole',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.KotobaActor',
+    rid: 'ri.GovernanceRole',
   },
-} satisfies KotobaActor & { internalDoNotUseMetadata: { rid: string } } as KotobaActor;
+} satisfies GovernanceRole & { internalDoNotUseMetadata: { rid: string } } as GovernanceRole;

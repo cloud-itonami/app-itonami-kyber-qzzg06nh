@@ -1,7 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KyberSubdomain } from './KyberSubdomain.js';
+import type { FunctionalDomain } from './FunctionalDomain.js';
+import type { GovernanceRole } from './GovernanceRole.js';
+import type { ComplianceFramework } from './ComplianceFramework.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +21,37 @@ import type {
 
 export namespace KotodamaDescriptor {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'descriptorType'
+    | 'domainSlug'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'frameworkName'
     | 'governanceStatus'
-    | 'isActive'
     | 'lastModified'
-    | 'subdomain'
+    | 'ontologyVerificationState'
+    | 'raciMatrixComplete'
+    | 'repositoryAnchorId'
+    | 'roleCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedSubdomains: KyberSubdomain.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly domain: $SingleLinkAccessor<FunctionalDomain>;
+    readonly frameworks: ComplianceFramework.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly roles: GovernanceRole.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +61,9 @@ export namespace KotodamaDescriptor {
     /**
      *   property status: active
      *
-     *   display name: 'DescriptorType'
+     *   display name: 'DomainSlug'
      */
-    readonly descriptorType: $PropType['string'] | undefined;
+    readonly domainSlug: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +97,33 @@ export namespace KotodamaDescriptor {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastModified'
      */
     readonly lastModified: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Subdomain'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly subdomain: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RaciMatrixComplete'
+     */
+    readonly raciMatrixComplete: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoleCount'
+     */
+    readonly roleCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +166,7 @@ export interface KotodamaDescriptor extends $ObjectTypeDefinition {
     strictProps: KotodamaDescriptor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotodamaDescriptor';
-    description: 'A JSON-LD governance descriptor file (kotodama.jsonld) that defines roles, RACI matrices, compliance frameworks, or agent system prompts for a Kyber portal subdomain.';
+    description: 'A governance descriptor file (kotodama.jsonld) defining roles, RACI matrices, compliance frameworks, and agent system prompts for a Kyber functional domain.';
     displayName: 'Kotodama Governance Descriptor';
     icon: {
       type: 'blueprint';
@@ -146,18 +175,28 @@ export interface KotodamaDescriptor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedSubdomains: $ObjectMetadata.Link<KyberSubdomain, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      domain: $ObjectMetadata.Link<FunctionalDomain, false>;
+      frameworks: $ObjectMetadata.Link<ComplianceFramework, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      roles: $ObjectMetadata.Link<GovernanceRole, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +206,9 @@ export interface KotodamaDescriptor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DescriptorType'
+       *   display name: 'DomainSlug'
        */
-      descriptorType: $PropertyDef<'string', 'nullable', 'single'>;
+      domainSlug: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +242,33 @@ export interface KotodamaDescriptor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastModified'
        */
       lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Subdomain'
+       *   display name: 'OntologyVerificationState'
        */
-      subdomain: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RaciMatrixComplete'
+       */
+      raciMatrixComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoleCount'
+       */
+      roleCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

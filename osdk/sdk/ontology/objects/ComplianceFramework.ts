@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KyberSubdomain } from './KyberSubdomain.js';
+import type { KotodamaDescriptor } from './KotodamaDescriptor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CloudflareWorkerActor {
+export namespace ComplianceFramework {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'egressPolicy'
     | 'entityId'
     | 'executionMode'
+    | 'frameworkName'
     | 'governanceStatus'
-    | 'handlesFirehose'
-    | 'handlesHeartbeat'
-    | 'handlesXrpc'
-    | 'sdkVersion'
-    | 'sourceLines'
+    | 'lastAuditDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'workerName';
+    | 'validationRequired';
 
   export interface Links {
-    readonly deployingSubdomain: $SingleLinkAccessor<KyberSubdomain>;
+    readonly descriptor: $SingleLinkAccessor<KotodamaDescriptor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,6 +58,12 @@ export namespace CloudflareWorkerActor {
     /**
      *   property status: active
      *
+     *   display name: 'EgressPolicy'
+     */
+    readonly egressPolicy: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -63,39 +76,33 @@ export namespace CloudflareWorkerActor {
     /**
      *   property status: active
      *
+     *   display name: 'FrameworkName'
+     */
+    readonly frameworkName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HandlesFirehose'
+     *   display name: 'LastAuditDate'
      */
-    readonly handlesFirehose: $PropType['boolean'] | undefined;
+    readonly lastAuditDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HandlesHeartbeat'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly handlesHeartbeat: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HandlesXrpc'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly handlesXrpc: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SdkVersion'
-     */
-    readonly sdkVersion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SourceLines'
-     */
-    readonly sourceLines: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace CloudflareWorkerActor {
     /**
      *   property status: active
      *
-     *   display name: 'WorkerName'
+     *   display name: 'ValidationRequired'
      */
-    readonly workerName: $PropType['string'] | undefined;
+    readonly validationRequired: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CloudflareWorkerActor, CloudflareWorkerActor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<ComplianceFramework, ComplianceFramework.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CloudflareWorkerActor.Props = keyof CloudflareWorkerActor.Props,
-  > = $Osdk.Instance<CloudflareWorkerActor, OPTIONS, K>;
+    K extends keyof ComplianceFramework.Props = keyof ComplianceFramework.Props,
+  > = $Osdk.Instance<ComplianceFramework, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CloudflareWorkerActor.Props = keyof CloudflareWorkerActor.Props,
+    K extends keyof ComplianceFramework.Props = keyof ComplianceFramework.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CloudflareWorkerActor extends $ObjectTypeDefinition {
+export interface ComplianceFramework extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CloudflareWorkerActor';
+  apiName: 'ComplianceFramework';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CloudflareWorkerActor.ObjectSet;
-    props: CloudflareWorkerActor.Props;
-    linksType: CloudflareWorkerActor.Links;
-    strictProps: CloudflareWorkerActor.StrictProps;
+    objectSet: ComplianceFramework.ObjectSet;
+    props: ComplianceFramework.Props;
+    linksType: ComplianceFramework.Links;
+    strictProps: ComplianceFramework.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'CloudflareWorkerActor';
-    description: 'A Cloudflare Worker actor built on @etzhayyim/kotodama-host-sdk that handles XRPC commands, heartbeat signals, and firehose event processing.';
-    displayName: 'Cloudflare Worker Actor';
+    apiName: 'ComplianceFramework';
+    description: 'A named compliance framework referenced by Kotodama descriptors, governing admission and execution modes across Kyber domains.';
+    displayName: 'Compliance Framework';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface CloudflareWorkerActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deployingSubdomain: $ObjectMetadata.Link<KyberSubdomain, false>;
+      descriptor: $ObjectMetadata.Link<KotodamaDescriptor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +193,12 @@ export interface CloudflareWorkerActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EgressPolicy'
+       */
+      egressPolicy: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -192,39 +211,33 @@ export interface CloudflareWorkerActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FrameworkName'
+       */
+      frameworkName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HandlesFirehose'
+       *   display name: 'LastAuditDate'
        */
-      handlesFirehose: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastAuditDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HandlesHeartbeat'
+       *   display name: 'OntologyVerificationState'
        */
-      handlesHeartbeat: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HandlesXrpc'
+       *   display name: 'RepositoryAnchorId'
        */
-      handlesXrpc: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SdkVersion'
-       */
-      sdkVersion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SourceLines'
-       */
-      sourceLines: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,11 +253,11 @@ export interface CloudflareWorkerActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WorkerName'
+       *   display name: 'ValidationRequired'
        */
-      workerName: $PropertyDef<'string', 'nullable', 'single'>;
+      validationRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
-    rid: 'ri.CloudflareWorkerActor';
+    rid: 'ri.ComplianceFramework';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -252,13 +265,13 @@ export interface CloudflareWorkerActor extends $ObjectTypeDefinition {
   };
 }
 
-export const CloudflareWorkerActor = {
+export const ComplianceFramework = {
   type: 'object',
-  apiName: 'CloudflareWorkerActor',
+  apiName: 'ComplianceFramework',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CloudflareWorkerActor',
+    rid: 'ri.ComplianceFramework',
   },
-} satisfies CloudflareWorkerActor & { internalDoNotUseMetadata: { rid: string } } as CloudflareWorkerActor;
+} satisfies ComplianceFramework & { internalDoNotUseMetadata: { rid: string } } as ComplianceFramework;

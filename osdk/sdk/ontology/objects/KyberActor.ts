@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KyberSubdomain } from './KyberSubdomain.js';
+import type { WorkerActor } from './WorkerActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SvelteAppView {
+export namespace KyberActor {
   export type PropertyKeys =
+    | 'actorType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'firehoseEnabled'
     | 'governanceStatus'
-    | 'hasTailwind'
-    | 'hasVite'
-    | 'hasWrangler'
-    | 'isStandaloneInstallable'
-    | 'subdomain'
+    | 'lastHeartbeat'
+    | 'ontologyVerificationState'
+    | 'pdsRecordCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'viewName';
+    | 'validationDigest';
 
   export interface Links {
-    readonly renderingSubdomain: $SingleLinkAccessor<KyberSubdomain>;
+    readonly sourceWorker: $SingleLinkAccessor<WorkerActor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActorType'
+     */
+    readonly actorType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,39 +76,39 @@ export namespace SvelteAppView {
     /**
      *   property status: active
      *
+     *   display name: 'FirehoseEnabled'
+     */
+    readonly firehoseEnabled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HasTailwind'
+     *   display name: 'LastHeartbeat'
      */
-    readonly hasTailwind: $PropType['boolean'] | undefined;
+    readonly lastHeartbeat: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HasVite'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasVite: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HasWrangler'
+     *   display name: 'PdsRecordCount'
      */
-    readonly hasWrangler: $PropType['boolean'] | undefined;
+    readonly pdsRecordCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsStandaloneInstallable'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isStandaloneInstallable: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Subdomain'
-     */
-    readonly subdomain: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,44 +121,38 @@ export namespace SvelteAppView {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ViewName'
-     */
-    readonly viewName: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SvelteAppView, SvelteAppView.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<KyberActor, KyberActor.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SvelteAppView.Props = keyof SvelteAppView.Props,
-  > = $Osdk.Instance<SvelteAppView, OPTIONS, K>;
+    K extends keyof KyberActor.Props = keyof KyberActor.Props,
+  > = $Osdk.Instance<KyberActor, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SvelteAppView.Props = keyof SvelteAppView.Props,
+    K extends keyof KyberActor.Props = keyof KyberActor.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SvelteAppView extends $ObjectTypeDefinition {
+export interface KyberActor extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SvelteAppView';
+  apiName: 'KyberActor';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SvelteAppView.ObjectSet;
-    props: SvelteAppView.Props;
-    linksType: SvelteAppView.Links;
-    strictProps: SvelteAppView.StrictProps;
+    objectSet: KyberActor.ObjectSet;
+    props: KyberActor.Props;
+    linksType: KyberActor.Links;
+    strictProps: KyberActor.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'SvelteAppView';
-    description: 'A Svelte-based front-end application view within the appview directory, providing a portal interface for a specific Kyber subdomain.';
-    displayName: 'Svelte Application View';
+    apiName: 'KyberActor';
+    description: 'An actor entity within the kotoba/ knowledge-graph that produces entities, events, and reports on AT Protocol PDS records.';
+    displayName: 'Kyber Knowledge-Graph Actor';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,30 @@ export interface SvelteAppView extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      renderingSubdomain: $ObjectMetadata.Link<KyberSubdomain, false>;
+      sourceWorker: $ObjectMetadata.Link<WorkerActor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActorType'
+       */
+      actorType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,39 +211,39 @@ export interface SvelteAppView extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FirehoseEnabled'
+       */
+      firehoseEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HasTailwind'
+       *   display name: 'LastHeartbeat'
        */
-      hasTailwind: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HasVite'
+       *   display name: 'OntologyVerificationState'
        */
-      hasVite: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HasWrangler'
+       *   display name: 'PdsRecordCount'
        */
-      hasWrangler: $PropertyDef<'boolean', 'nullable', 'single'>;
+      pdsRecordCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsStandaloneInstallable'
+       *   display name: 'RepositoryAnchorId'
        */
-      isStandaloneInstallable: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Subdomain'
-       */
-      subdomain: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,14 +256,8 @@ export interface SvelteAppView extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ViewName'
-       */
-      viewName: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SvelteAppView';
+    rid: 'ri.KyberActor';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -252,13 +265,13 @@ export interface SvelteAppView extends $ObjectTypeDefinition {
   };
 }
 
-export const SvelteAppView = {
+export const KyberActor = {
   type: 'object',
-  apiName: 'SvelteAppView',
+  apiName: 'KyberActor',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SvelteAppView',
+    rid: 'ri.KyberActor',
   },
-} satisfies SvelteAppView & { internalDoNotUseMetadata: { rid: string } } as SvelteAppView;
+} satisfies KyberActor & { internalDoNotUseMetadata: { rid: string } } as KyberActor;

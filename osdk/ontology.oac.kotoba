@@ -6,117 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kyber-qzzg06nh")
   (:iri-base "https://itonami.cloud/ns/kyber-portal-governance#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kyber-portal-governance/KotodamaDescriptor
     (:extends [:kotoba/Resource])
-    (:implements [:kyber-portal-governance/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kyber-portal-governance/entityId)
-    (:required [:kyber-portal-governance/entityId :kyber-portal-governance/subdomain :kyber-portal-governance/descriptorType :kyber-portal-governance/frameworkName :kyber-portal-governance/isActive :kyber-portal-governance/lastModified])
-    (:invariant "Every KotodamaGovernanceRole must be linked to exactly one KyberSubdomain and must declare at least one compliance framework reference.")
-    (:meaning "Defines a governance role within a Kyber portal subdomain with associated RACI responsibilities and compliance obligations."))
+    (:required [:kyber-portal-governance/entityId :kyber-portal-governance/domainSlug :kyber-portal-governance/frameworkName :kyber-portal-governance/roleCount :kyber-portal-governance/raciMatrixComplete :kyber-portal-governance/lastModified])
+    (:invariant "Every KotodamaDescriptor must reference exactly one FunctionalDomain and at least one ComplianceFramework.")
+    (:meaning "S-form governance envelope binding descriptors to domains"))
 
-  (class :kyber-portal-governance/KotobaActor
+  (class :kyber-portal-governance/KyberActor
     (:extends [:kotoba/Resource])
-    (:implements [:kyber-portal-governance/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kyber-portal-governance/entityId)
-    (:required [:kyber-portal-governance/entityId :kyber-portal-governance/actorName :kyber-portal-governance/pdsEndpoint :kyber-portal-governance/entityCount :kyber-portal-governance/eventCount :kyber-portal-governance/reportCount :kyber-portal-governance/isSelfContained])
-    (:invariant "Every KotobaEntityRecord must have a unique entityId within its parent KotobaActor and must not reference entities from other actors.")
-    (:meaning "Represents a single entity stored in the Kotoba knowledge graph on an AT Protocol PDS, with typed properties and event associations."))
+    (:required [:kyber-portal-governance/entityId :kyber-portal-governance/actorType :kyber-portal-governance/pdsRecordCount :kyber-portal-governance/firehoseEnabled :kyber-portal-governance/lastHeartbeat])
+    (:invariant "A KyberActor cannot have firehoseEnabled=true unless lastHeartbeat is non-null.")
+    (:meaning "S-form lifecycle state machine for knowledge-graph actors"))
 
-  (class :kyber-portal-governance/CloudflareWorkerActor
+  (class :kyber-portal-governance/WorkerActor
     (:extends [:kotoba/Resource])
-    (:implements [:kyber-portal-governance/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kyber-portal-governance/entityId)
-    (:required [:kyber-portal-governance/entityId :kyber-portal-governance/workerName :kyber-portal-governance/sourceLines :kyber-portal-governance/sdkVersion :kyber-portal-governance/handlesXrpc :kyber-portal-governance/handlesHeartbeat :kyber-portal-governance/handlesFirehose])
-    (:invariant "Events in a KotobaEventStream must be monotonically ordered by timestamp and must not contain duplicate event identifiers.")
-    (:meaning "Captures a sequence of domain events emitted by a Kotoba actor, ordered by timestamp, used for audit trails and state reconciliation."))
+    (:required [:kyber-portal-governance/entityId :kyber-portal-governance/sourceLines :kyber-portal-governance/xrpcCommandCount :kyber-portal-governance/buildableInRepo :kyber-portal-governance/deploymentTarget])
+    (:invariant "A WorkerActor with egressPermitted=false must have buildableInRepo=true (no external deployment).")
+    (:meaning "S-form egress boundary enforcement for Cloudflare Workers"))
 
-  (class :kyber-portal-governance/SvelteAppView
+  (class :kyber-portal-governance/FunctionalDomain
     (:extends [:kotoba/Resource])
-    (:implements [:kyber-portal-governance/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kyber-portal-governance/entityId)
-    (:required [:kyber-portal-governance/entityId :kyber-portal-governance/viewName :kyber-portal-governance/subdomain :kyber-portal-governance/hasTailwind :kyber-portal-governance/hasVite :kyber-portal-governance/hasWrangler :kyber-portal-governance/isStandaloneInstallable])
-    (:invariant "Each WorkerCommandHandler must be bound to exactly one CloudflareWorkerActor and must declare its expected input and output schemas.")
-    (:meaning "Encapsulates the XRPC command processing logic within a Cloudflare Worker actor, mapping command names to handler functions."))
+    (:required [:kyber-portal-governance/entityId :kyber-portal-governance/domainName :kyber-portal-governance/isicCode :kyber-portal-governance/svelteAppPresent :kyber-portal-governance/kotodamaPresent :kyber-portal-governance/wranglerConfigPresent])
+    (:invariant "Within any KotodamaDescriptor, no two GovernanceRoles may share the same responsibilityLevel=4 (approver) for the same domain.")
+    (:meaning "S-form RACI integrity constraint across governance roles"))
 
-  (class :kyber-portal-governance/KyberSubdomain
+  (class :kyber-portal-governance/GovernanceRole
     (:extends [:kotoba/Resource])
-    (:implements [:kyber-portal-governance/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kyber-portal-governance/entityId)
-    (:required [:kyber-portal-governance/entityId :kyber-portal-governance/subdomainName :kyber-portal-governance/displayName :kyber-portal-governance/extractionSuffix :kyber-portal-governance/isicCode :kyber-portal-governance/isActive])
-    (:invariant "Each PortalViewRoute must belong to exactly one SvelteAppView and must not conflict with existing route paths in the same view.")
-    (:meaning "Defines a SvelteKit route within a SvelteAppView, mapping URL paths to page components and data-loading functions."))
+    (:required [:kyber-portal-governance/entityId :kyber-portal-governance/roleName :kyber-portal-governance/responsibilityLevel :kyber-portal-governance/agentPromptBound :kyber-portal-governance/crossDomainAccess :kyber-portal-governance/lastRoleChange])
+    (:invariant "A FunctionalDomain with svelteAppPresent=true must also have kotodamaPresent=true.")
+    (:meaning "S-form completeness check for functional domain coverage"))
 
-  (class :kyber-portal-governance/BlueprintDefinition
+  (class :kyber-portal-governance/ComplianceFramework
     (:extends [:kotoba/Resource])
-    (:implements [:kyber-portal-governance/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kyber-portal-governance/entityId)
-    (:required [:kyber-portal-governance/entityId :kyber-portal-governance/blueprintId :kyber-portal-governance/blueprintName :kyber-portal-governance/isicRev5Code :kyber-portal-governance/domainCategory :kyber-portal-governance/waveNumber])
+    (:required [:kyber-portal-governance/entityId :kyber-portal-governance/frameworkName :kyber-portal-governance/validationRequired :kyber-portal-governance/egressPolicy :kyber-portal-governance/lastAuditDate])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The top-level blueprint.edn definition that classifies the Kyber portal application within the itonami registry using ISIC Rev.5 codes."))
+    (:meaning "A named compliance framework referenced by Kotodama descriptors, governing admission and execution modes across Kyber domains."))
 
-  (relation :kyber-portal-governance/governsSubdomain
+  (relation :kyber-portal-governance/domainHasDescriptor
+    (:from :kyber-portal-governance/FunctionalDomain)
+    (:to :kyber-portal-governance/KotodamaDescriptor)
+    (:foreign-key :kyber-portal-governance/entityId))
+
+  (relation :kyber-portal-governance/descriptorDefinesRole
     (:from :kyber-portal-governance/KotodamaDescriptor)
-    (:to :kyber-portal-governance/KyberSubdomain)
+    (:to :kyber-portal-governance/GovernanceRole)
     (:foreign-key :kyber-portal-governance/entityId))
 
-  (relation :kyber-portal-governance/hostsActor
-    (:from :kyber-portal-governance/KyberSubdomain)
-    (:to :kyber-portal-governance/KotobaActor)
+  (relation :kyber-portal-governance/descriptorReferencesFramework
+    (:from :kyber-portal-governance/KotodamaDescriptor)
+    (:to :kyber-portal-governance/ComplianceFramework)
     (:foreign-key :kyber-portal-governance/entityId))
 
-  (relation :kyber-portal-governance/deploysWorker
-    (:from :kyber-portal-governance/KyberSubdomain)
-    (:to :kyber-portal-governance/CloudflareWorkerActor)
+  (relation :kyber-portal-governance/domainHasWorker
+    (:from :kyber-portal-governance/FunctionalDomain)
+    (:to :kyber-portal-governance/WorkerActor)
     (:foreign-key :kyber-portal-governance/entityId))
 
-  (relation :kyber-portal-governance/rendersView
-    (:from :kyber-portal-governance/KyberSubdomain)
-    (:to :kyber-portal-governance/SvelteAppView)
+  (relation :kyber-portal-governance/workerEmitsToActor
+    (:from :kyber-portal-governance/WorkerActor)
+    (:to :kyber-portal-governance/KyberActor)
     (:foreign-key :kyber-portal-governance/entityId))
 
-  (relation :kyber-portal-governance/classifiesBlueprint
-    (:from :kyber-portal-governance/BlueprintDefinition)
-    (:to :kyber-portal-governance/KyberSubdomain)
-    (:foreign-key :kyber-portal-governance/entityId))
+  (cross-relation :kyber-portal-governance/kyberPortalGovernanceToRepositoryAnchor
+    (:from :kyber-portal-governance/KotodamaDescriptor)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kyber-portal-governance/repositoryAnchorId))
 
-  (action :kyber-portal-governance/activate-kotodama-descriptor
+  (cross-relation :kyber-portal-governance/kyberPortalGovernanceToCanonicalParent
+    (:from :kyber-portal-governance/KotodamaDescriptor)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kyber-portal-governance/canonicalTargetId))
+
+  (action :kyber-portal-governance/register-kotodama-descriptor
     (:target :kyber-portal-governance/KotodamaDescriptor)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets the isActive property of a Kotodama governance descriptor to true, enabling it to influence portal behavior for its associated subdomain."))
+    (:meaning "Registers a new kotodama.jsonld governance descriptor into the ontology, validating domain slug and framework references."))
 
-  (action :kyber-portal-governance/register-kotoba-actor
-    (:target :kyber-portal-governance/KotobaActor)
+  (action :kyber-portal-governance/promote-governance-role
+    (:target :kyber-portal-governance/GovernanceRole)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new Kotoba knowledge-graph actor by validating its PDS endpoint connectivity and initializing entity, event, and report counters."))
+    (:meaning "Advances a governance role's responsibility level and optionally binds an agent system prompt."))
 
-  (action :kyber-portal-governance/provision-worker-actor
-    (:target :kyber-portal-governance/CloudflareWorkerActor)
+  (action :kyber-portal-governance/toggle-egress-permission
+    (:target :kyber-portal-governance/WorkerActor)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Provisions a Cloudflare Worker actor by verifying SDK compatibility, configuring XRPC command handlers, and validating heartbeat and firehose subscriptions."))
+    (:meaning "Sets or clears the Green-Cross ADR-2608130100 egress posture flag on a Cloudflare Worker actor."))
 
-  (action :kyber-portal-governance/validate-svelte-view
-    (:target :kyber-portal-governance/SvelteAppView)
+  (action :kyber-portal-governance/activate-kotoba-actor
+    (:target :kyber-portal-governance/KyberActor)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Runs dependency resolution checks on a Svelte application view to determine whether it can be installed standalone or requires the monorepo context."))
+    (:meaning "Enables firehose subscription and records the initial heartbeat timestamp for a knowledge-graph actor."))
 
-  (action :kyber-portal-governance/deactivate-subdomain
-    (:target :kyber-portal-governance/KyberSubdomain)
+  (action :kyber-portal-governance/audit-compliance-framework
+    (:target :kyber-portal-governance/ComplianceFramework)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets the isActive property of a Kyber portal subdomain to false, suspending all associated descriptors, actors, workers, and views."))
-
-  (action :kyber-portal-governance/reclassify-blueprint
-    (:target :kyber-portal-governance/BlueprintDefinition)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Updates the ISIC Rev.5 classification code on a blueprint definition after re-validation against the cloud-itonami/app-itonami-org-un-isic registry."))
+    (:meaning "Records a new audit timestamp and re-validates execution mode and egress policy against current descriptors."))
 
 )

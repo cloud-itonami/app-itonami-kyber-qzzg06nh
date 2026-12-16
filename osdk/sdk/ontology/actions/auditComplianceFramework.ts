@@ -8,9 +8,15 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace validateSvelteView {
+export namespace auditComplianceFramework {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace validateSvelteView {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    egressPolicy: {
+      displayName: 'EgressPolicy';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     entityId: {
       displayName: 'EntityId';
@@ -35,40 +47,34 @@ export namespace validateSvelteView {
       nullable: false;
       type: 'string';
     };
+    frameworkName: {
+      displayName: 'FrameworkName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    hasTailwind: {
-      displayName: 'HasTailwind';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    hasVite: {
-      displayName: 'HasVite';
+    lastAuditDate: {
+      displayName: 'LastAuditDate';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    hasWrangler: {
-      displayName: 'HasWrangler';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    isStandaloneInstallable: {
-      displayName: 'IsStandaloneInstallable';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    subdomain: {
-      displayName: 'Subdomain';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -83,111 +89,114 @@ export namespace validateSvelteView {
       nullable: false;
       type: 'string';
     };
-    viewName: {
-      displayName: 'ViewName';
+    validationRequired: {
+      displayName: 'ValidationRequired';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'boolean';
     };
   };
 
   /**
-   * Runs dependency resolution checks on a Svelte application view to determine whether it can be installed standalone or requires the monorepo context.
+   * Records a new audit timestamp and re-validates execution mode and egress policy against current descriptors.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly egressPolicy: ActionParam.PrimitiveType<'string'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly frameworkName: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasTailwind: ActionParam.PrimitiveType<'boolean'>;
+    readonly lastAuditDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly hasVite?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly hasWrangler?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly isStandaloneInstallable?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly subdomain: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly viewName: ActionParam.PrimitiveType<'string'>;
+    readonly validationRequired: ActionParam.PrimitiveType<'boolean'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs dependency resolution checks on a Svelte application view to determine whether it can be installed standalone or requires the monorepo context.
+     * Records a new audit timestamp and re-validates execution mode and egress policy against current descriptors.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: validateSvelteView.Params,
+      args: auditComplianceFramework.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<validateSvelteView.Params>,
+      args: ReadonlyArray<auditComplianceFramework.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Runs dependency resolution checks on a Svelte application view to determine whether it can be installed standalone or requires the monorepo context.
+ * Records a new audit timestamp and re-validates execution mode and egress policy against current descriptors.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} egressPolicy
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} frameworkName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} hasTailwind
- * @param {ActionParam.PrimitiveType<"boolean">} [hasVite]
- * @param {ActionParam.PrimitiveType<"boolean">} [hasWrangler]
- * @param {ActionParam.PrimitiveType<"boolean">} [isStandaloneInstallable]
- * @param {ActionParam.PrimitiveType<"string">} subdomain
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastAuditDate]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} viewName
+ * @param {ActionParam.PrimitiveType<"boolean">} validationRequired
  */
-export interface validateSvelteView extends ActionDefinition<validateSvelteView.Signatures> {
+export interface auditComplianceFramework extends ActionDefinition<auditComplianceFramework.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'validateSvelteView';
-    description: 'Runs dependency resolution checks on a Svelte application view to determine whether it can be installed standalone or requires the monorepo context.';
-    displayName: 'Validate Svelte View';
+    apiName: 'auditComplianceFramework';
+    description: 'Records a new audit timestamp and re-validates execution mode and egress policy against current descriptors.';
+    displayName: 'Audit Compliance Framework';
     modifiedEntities: {
-      SvelteAppView: {
+      ComplianceFramework: {
         created: true;
         modified: false;
       };
     };
-    parameters: validateSvelteView.ParamsDefinition;
-    rid: 'ri.action.validate-svelte-view';
+    parameters: auditComplianceFramework.ParamsDefinition;
+    rid: 'ri.action.audit-compliance-framework';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'validate-svelte-view';
+    unsanitizedApiName: 'audit-compliance-framework';
 
-    signatures: validateSvelteView.Signatures;
+    signatures: auditComplianceFramework.Signatures;
   };
-  apiName: 'validateSvelteView';
+  apiName: 'auditComplianceFramework';
   type: 'action';
-  unsanitizedApiName: 'validate-svelte-view';
+  unsanitizedApiName: 'audit-compliance-framework';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const validateSvelteView: validateSvelteView = {
-  apiName: 'validateSvelteView',
+export const auditComplianceFramework: auditComplianceFramework = {
+  apiName: 'auditComplianceFramework',
   type: 'action',
-  unsanitizedApiName: 'validate-svelte-view',
+  unsanitizedApiName: 'audit-compliance-framework',
   osdkMetadata: $osdkMetadata,
 };

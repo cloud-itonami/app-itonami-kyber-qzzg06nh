@@ -8,19 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace reclassifyBlueprint {
+export namespace activateKotobaActor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    blueprintId: {
-      displayName: 'BlueprintId';
+    actorType: {
+      displayName: 'ActorType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    blueprintName: {
-      displayName: 'BlueprintName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -28,12 +28,6 @@ export namespace reclassifyBlueprint {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    domainCategory: {
-      displayName: 'DomainCategory';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,16 +47,40 @@ export namespace reclassifyBlueprint {
       nullable: false;
       type: 'string';
     };
+    firehoseEnabled: {
+      displayName: 'FirehoseEnabled';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isicRev5Code: {
-      displayName: 'IsicRev5Code';
+    lastHeartbeat: {
+      displayName: 'LastHeartbeat';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pdsRecordCount: {
+      displayName: 'PdsRecordCount';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -77,25 +95,17 @@ export namespace reclassifyBlueprint {
       nullable: false;
       type: 'string';
     };
-    waveNumber: {
-      displayName: 'WaveNumber';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Updates the ISIC Rev.5 classification code on a blueprint definition after re-validation against the cloud-itonami/app-itonami-org-un-isic registry.
+   * Enables firehose subscription and records the initial heartbeat timestamp for a knowledge-graph actor.
    */
   export interface Params {
-    readonly blueprintId: ActionParam.PrimitiveType<'string'>;
+    readonly actorType: ActionParam.PrimitiveType<'string'>;
 
-    readonly blueprintName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly domainCategory?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,82 +113,90 @@ export namespace reclassifyBlueprint {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly firehoseEnabled: ActionParam.PrimitiveType<'boolean'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
+    readonly lastHeartbeat?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pdsRecordCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly waveNumber?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the ISIC Rev.5 classification code on a blueprint definition after re-validation against the cloud-itonami/app-itonami-org-un-isic registry.
+     * Enables firehose subscription and records the initial heartbeat timestamp for a knowledge-graph actor.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: reclassifyBlueprint.Params,
+      args: activateKotobaActor.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<reclassifyBlueprint.Params>,
+      args: ReadonlyArray<activateKotobaActor.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Updates the ISIC Rev.5 classification code on a blueprint definition after re-validation against the cloud-itonami/app-itonami-org-un-isic registry.
+ * Enables firehose subscription and records the initial heartbeat timestamp for a knowledge-graph actor.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} blueprintId
- * @param {ActionParam.PrimitiveType<"string">} blueprintName
+ * @param {ActionParam.PrimitiveType<"string">} actorType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [domainCategory]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"boolean">} firehoseEnabled
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastHeartbeat]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} pdsRecordCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [waveNumber]
  */
-export interface reclassifyBlueprint extends ActionDefinition<reclassifyBlueprint.Signatures> {
+export interface activateKotobaActor extends ActionDefinition<activateKotobaActor.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'reclassifyBlueprint';
-    description: 'Updates the ISIC Rev.5 classification code on a blueprint definition after re-validation against the cloud-itonami/app-itonami-org-un-isic registry.';
-    displayName: 'Reclassify Blueprint';
+    apiName: 'activateKotobaActor';
+    description: 'Enables firehose subscription and records the initial heartbeat timestamp for a knowledge-graph actor.';
+    displayName: 'Activate Kotoba Actor';
     modifiedEntities: {
-      BlueprintDefinition: {
+      KyberActor: {
         created: true;
         modified: false;
       };
     };
-    parameters: reclassifyBlueprint.ParamsDefinition;
-    rid: 'ri.action.reclassify-blueprint';
+    parameters: activateKotobaActor.ParamsDefinition;
+    rid: 'ri.action.activate-kotoba-actor';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'reclassify-blueprint';
+    unsanitizedApiName: 'activate-kotoba-actor';
 
-    signatures: reclassifyBlueprint.Signatures;
+    signatures: activateKotobaActor.Signatures;
   };
-  apiName: 'reclassifyBlueprint';
+  apiName: 'activateKotobaActor';
   type: 'action';
-  unsanitizedApiName: 'reclassify-blueprint';
+  unsanitizedApiName: 'activate-kotoba-actor';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const reclassifyBlueprint: reclassifyBlueprint = {
-  apiName: 'reclassifyBlueprint',
+export const activateKotobaActor: activateKotobaActor = {
+  apiName: 'activateKotobaActor',
   type: 'action',
-  unsanitizedApiName: 'reclassify-blueprint',
+  unsanitizedApiName: 'activate-kotoba-actor',
   osdkMetadata: $osdkMetadata,
 };

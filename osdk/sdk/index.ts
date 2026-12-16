@@ -1,10 +1,9 @@
 export {
-  activateKotodamaDescriptor,
-  deactivateSubdomain,
-  provisionWorkerActor,
-  reclassifyBlueprint,
-  registerKotobaActor,
-  validateSvelteView,
+  activateKotobaActor,
+  auditComplianceFramework,
+  promoteGovernanceRole,
+  registerKotodamaDescriptor,
+  toggleEgressPermission,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -12,12 +11,14 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  BlueprintDefinition,
-  CloudflareWorkerActor,
-  KotobaActor,
+  ComplianceFramework,
+  FunctionalDomain,
+  RepositoryAnchor,
+  GovernanceRole,
   KotodamaDescriptor,
-  KyberSubdomain,
-  SvelteAppView,
+  KyberActor,
+  SekaiShushuDomain,
+  WorkerActor,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

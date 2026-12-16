@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kyber-qzzg06nh-v1",
   "ontologyApiName": "cloudItonamiAppItonamiKyberQzzg06nh",
-  "ontologySha256": "d227f604df440468897d42015a2cb4a058ac7e3567871fd45b2da69a4e306d4c",
-  "ontologyMetadataSha256": "ee6bcc7d93b2300e7c6dd844dc360a8cb0d8f5d661336328bc461746afacab15",
-  "sdkTreeSha256": "487d56fbcbc74587d2e14042830187d3952027c2161ec4a3ff69aa3165cedd88",
-  "fileCount": 20,
+  "ontologySha256": "0e055242ee0cb66f01f46a59add6e0ebe06b041dbebe5fb9d6755f3ce81d7efc",
+  "ontologyMetadataSha256": "70134b627302942a15e71debb9f5cd2d192de1d4daf8b098cc0fb0079f787321",
+  "sdkTreeSha256": "71932cd157bcd800f131142d782fb9e4469c9ac7a7cef7ac70e404a9137a878b",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,35 +12,31 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "6a9d3a12e7dbbcc94432fe7e2c43bdf7f2a6484cb0eb8274f46b50737c137f19"
+      "sha256": "7f451efc652a8542d19038d0b2d591a06b9fea928aec98bb5814350debbfba12"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "9ef6d3007c58b37376cc37dc944472a0f4bec5d35b60cc645779b471e7e2c3be"
+      "sha256": "8359437d373a09d6f8c89af6b4ff481be432090a154daf27d04c7bf97af1699a"
     },
     {
-      "path": "sdk/ontology/actions/activateKotodamaDescriptor.ts",
-      "sha256": "10cb20a6a45c7153640bf04578b99b581621b174e17a6fb0bcb4861b98c07ab3"
+      "path": "sdk/ontology/actions/activateKotobaActor.ts",
+      "sha256": "ca682410c7c542f4c1033822215c0a371103ebf0be4ebcb09203d0e6be0f7f35"
     },
     {
-      "path": "sdk/ontology/actions/deactivateSubdomain.ts",
-      "sha256": "d579add13425fc58e17e8ca1eb344528849043d6016d3e8e6563440997b0fede"
+      "path": "sdk/ontology/actions/auditComplianceFramework.ts",
+      "sha256": "20c8d6736e4d86ee8bc36adda5b5a70b817a33bfc2608df1750b296eaa7bbfac"
     },
     {
-      "path": "sdk/ontology/actions/provisionWorkerActor.ts",
-      "sha256": "5a9dd76730048d280e7c7a82aa1bf4b8af62cd8befbe362769d4754aa57c8725"
+      "path": "sdk/ontology/actions/promoteGovernanceRole.ts",
+      "sha256": "22d27ae6a094f1041fef06c654ae91eea9d4c5a66486c5f903fea8364cc72153"
     },
     {
-      "path": "sdk/ontology/actions/reclassifyBlueprint.ts",
-      "sha256": "37bef331b7214052dec5f4e8b638a0cf4ed2531931e848c518d37bb02d44400f"
+      "path": "sdk/ontology/actions/registerKotodamaDescriptor.ts",
+      "sha256": "bbc0fa2a22ce99b2f7b3253ba7e1ecce5a3518cdec079f71603c7717a62d0f48"
     },
     {
-      "path": "sdk/ontology/actions/registerKotobaActor.ts",
-      "sha256": "02d66dee624b30c0ba57b2f10d31795a8fcf01b959a28dcd8c625deb85ac76f3"
-    },
-    {
-      "path": "sdk/ontology/actions/validateSvelteView.ts",
-      "sha256": "aa07cc28788c4039fb2b23f81ef85bd2a46bc395df15399fa5b3def8d7e60a2e"
+      "path": "sdk/ontology/actions/toggleEgressPermission.ts",
+      "sha256": "9f0efaee56ef043efd5353b601218364196c6139858e80b1862d1641d72c24ec"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "1fe021f8647a73e78c265872ad79d8b475a0a90e9dd642f3949064ca5f72078e"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "039d79af0c85817e5cec6621d41acfc050413d55eb26abd674016fad8f79d0a5"
+      "sha256": "b1f31af41bb0dceb9b871095d84c2ee87abf788407c16784798c22b3c89e7a99"
     },
     {
-      "path": "sdk/ontology/objects/BlueprintDefinition.ts",
-      "sha256": "42da7e631ccf1e704b6a1765a70db0ccf7085eda8d03ec85a9c9eec653edc6d8"
+      "path": "sdk/ontology/objects/ComplianceFramework.ts",
+      "sha256": "154f0e42ab2665067fe29d6495c5270ce74761df239cfe9c740a9648ccb7442d"
     },
     {
-      "path": "sdk/ontology/objects/CloudflareWorkerActor.ts",
-      "sha256": "d23edb3ba0b74646780a8d7f160fcf166bac50e4040f1bf4296368888fe7c0a0"
+      "path": "sdk/ontology/objects/FunctionalDomain.ts",
+      "sha256": "fbc3bdcd3bf95950a03f4c815b8f41a343c26bf955f62ede2fb336353c3228a0"
     },
     {
-      "path": "sdk/ontology/objects/KotobaActor.ts",
-      "sha256": "6864ea9c9e78efa29938a24f8ba50492f2071fb3144cd457bce66f8282e43542"
+      "path": "sdk/ontology/objects/GovernanceRole.ts",
+      "sha256": "846ca2efc72fcda6366db5a391bc28a7f1bc8bf1e1a5edb1d05854b4ba912168"
     },
     {
       "path": "sdk/ontology/objects/KotodamaDescriptor.ts",
-      "sha256": "26c00eff1b8208a25a97c5a18a16f21e4e973007d720a905daccf6df6bd1dca5"
+      "sha256": "da04da1876f80698a684c686286546c3bd645b77a90d96ab2e1c54a5234ccb18"
     },
     {
-      "path": "sdk/ontology/objects/KyberSubdomain.ts",
-      "sha256": "d1894c5392e00928d39a6a13ebdea616a79f63ba62638d9f2ae6e2da8e27a666"
+      "path": "sdk/ontology/objects/KyberActor.ts",
+      "sha256": "a0a477d83afc1cc3288fe3ed8ff1ca9741d30c61225385241c7c593fa109ef19"
     },
     {
-      "path": "sdk/ontology/objects/SvelteAppView.ts",
-      "sha256": "5c0e3fec8f0e794a9d4c6fa6f405377b458d478cae07bba4bb60f4023285ab4d"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "502e9398611acf99bc534a7f9d5a100aec97e6804b729667669a7bf0f060ae9e"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "f04404ec124afa96c57389da70e2b9fe76970bd5a2a8e26aa8f42a847db50b85"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkerActor.ts",
+      "sha256": "9c5e6583b1a9db9f92af9bc892017e434b6f49a9103ad22543386993c9ab7341"
     },
     {
       "path": "sdk/ontology/queries.ts",

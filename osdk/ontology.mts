@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kyber-qzzg06nh under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,275 +128,333 @@ export const objKotodamaDescriptor = defineObject({
   apiName: "KotodamaDescriptor",
   displayName: "Kotodama Governance Descriptor",
   pluralDisplayName: "Kotodama Governance Descriptors",
-  description: "A JSON-LD governance descriptor file (kotodama.jsonld) that defines roles, RACI matrices, compliance frameworks, or agent system prompts for a Kyber portal subdomain.",
+  description: "A governance descriptor file (kotodama.jsonld) defining roles, RACI matrices, compliance frameworks, and agent system prompts for a Kyber functional domain.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    subdomain: str(),
-    descriptorType: str(),
+    domainSlug: str(),
     frameworkName: str(),
-    isActive: bool(),
+    roleCount: int(),
+    raciMatrixComplete: bool(),
     lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objKotobaActor = defineObject({
-  apiName: "KotobaActor",
-  displayName: "Kotoba Knowledge-Graph Actor",
-  pluralDisplayName: "Kotoba Knowledge-Graph Actors",
-  description: "A self-contained knowledge-graph actor within the kotoba/ directory that manages entities, events, and reports stored on AT Protocol PDS records.",
+export const objKyberActor = defineObject({
+  apiName: "KyberActor",
+  displayName: "Kyber Knowledge-Graph Actor",
+  pluralDisplayName: "Kyber Knowledge-Graph Actors",
+  description: "An actor entity within the kotoba/ knowledge-graph that produces entities, events, and reports on AT Protocol PDS records.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    actorName: str(),
-    pdsEndpoint: str(),
-    entityCount: int(),
-    eventCount: int(),
-    reportCount: int(),
-    isSelfContained: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    actorType: str(),
+    pdsRecordCount: int(),
+    firehoseEnabled: bool(),
+    lastHeartbeat: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objCloudflareWorkerActor = defineObject({
-  apiName: "CloudflareWorkerActor",
+export const objWorkerActor = defineObject({
+  apiName: "WorkerActor",
   displayName: "Cloudflare Worker Actor",
   pluralDisplayName: "Cloudflare Worker Actors",
-  description: "A Cloudflare Worker actor built on @etzhayyim/kotodama-host-sdk that handles XRPC commands, heartbeat signals, and firehose event processing.",
+  description: "A Cloudflare Worker actor built on @etzhayyim/kotodama-host-sdk that handles XRPC commands, heartbeat, and firehose processing.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    workerName: str(),
     sourceLines: int(),
-    sdkVersion: str(),
-    handlesXrpc: bool(),
-    handlesHeartbeat: bool(),
-    handlesFirehose: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    xrpcCommandCount: int(),
+    buildableInRepo: bool(),
+    deploymentTarget: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSvelteAppView = defineObject({
-  apiName: "SvelteAppView",
-  displayName: "Svelte Application View",
-  pluralDisplayName: "Svelte Application Views",
-  description: "A Svelte-based front-end application view within the appview directory, providing a portal interface for a specific Kyber subdomain.",
+export const objFunctionalDomain = defineObject({
+  apiName: "FunctionalDomain",
+  displayName: "Functional Domain",
+  pluralDisplayName: "Functional Domains",
+  description: "A business-functional domain within the Kyber portal (hr, inbox, legal, marketing, production, resources, sales, scm, service, strategy, systems, tech, shell, finance, governance).",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    viewName: str(),
-    subdomain: str(),
-    hasTailwind: bool(),
-    hasVite: bool(),
-    hasWrangler: bool(),
-    isStandaloneInstallable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKyberSubdomain = defineObject({
-  apiName: "KyberSubdomain",
-  displayName: "Kyber Portal Subdomain",
-  pluralDisplayName: "Kyber Portal Subdomains",
-  description: "A logical subdomain within the Kyber business portal representing a functional area such as HR, finance, legal, or supply chain management.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    subdomainName: str(),
-    displayName: str(),
-    extractionSuffix: str(),
+    domainName: str(),
     isicCode: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    svelteAppPresent: bool(),
+    kotodamaPresent: bool(),
+    wranglerConfigPresent: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objBlueprintDefinition = defineObject({
-  apiName: "BlueprintDefinition",
-  displayName: "Blueprint Definition",
-  pluralDisplayName: "Blueprint Definitions",
-  description: "The top-level blueprint.edn definition that classifies the Kyber portal application within the itonami registry using ISIC Rev.5 codes.",
+export const objGovernanceRole = defineObject({
+  apiName: "GovernanceRole",
+  displayName: "Governance Role",
+  pluralDisplayName: "Governance Roles",
+  description: "A named governance role defined within a Kotodama descriptor, with RACI assignments and agent system prompt bindings.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    blueprintId: str(),
-    blueprintName: str(),
-    isicRev5Code: str(),
-    domainCategory: str(),
-    waveNumber: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    roleName: str(),
+    responsibilityLevel: int(),
+    agentPromptBound: bool(),
+    crossDomainAccess: bool(),
+    lastRoleChange: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkGovernsSubdomain = defineLink({
-  apiName: "governsSubdomain",
+export const objComplianceFramework = defineObject({
+  apiName: "ComplianceFramework",
+  displayName: "Compliance Framework",
+  pluralDisplayName: "Compliance Frameworks",
+  description: "A named compliance framework referenced by Kotodama descriptors, governing admission and execution modes across Kyber domains.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    frameworkName: str(),
+    validationRequired: bool(),
+    egressPolicy: str(),
+    lastAuditDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkDomainHasDescriptor = defineLink({
+  apiName: "domainHasDescriptor",
+  one: {
+    object: objFunctionalDomain,
+    metadata: {
+      apiName: "descriptors",
+      displayName: "descriptors",
+      pluralDisplayName: "descriptors",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKotodamaDescriptor,
+    metadata: {
+      apiName: "domain",
+      displayName: "domain",
+      pluralDisplayName: "domain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkDescriptorDefinesRole = defineLink({
+  apiName: "descriptorDefinesRole",
   one: {
     object: objKotodamaDescriptor,
     metadata: {
-      apiName: "governedSubdomains",
-      displayName: "governedSubdomains",
-      pluralDisplayName: "governedSubdomains",
+      apiName: "roles",
+      displayName: "roles",
+      pluralDisplayName: "roles",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKyberSubdomain,
+    object: objGovernanceRole,
     metadata: {
-      apiName: "governingDescriptors",
-      displayName: "governingDescriptors",
-      pluralDisplayName: "governingDescriptors",
+      apiName: "descriptor",
+      displayName: "descriptor",
+      pluralDisplayName: "descriptor",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkHostsActor = defineLink({
-  apiName: "hostsActor",
+export const linkDescriptorReferencesFramework = defineLink({
+  apiName: "descriptorReferencesFramework",
   one: {
-    object: objKyberSubdomain,
+    object: objKotodamaDescriptor,
     metadata: {
-      apiName: "kotobaActors",
-      displayName: "kotobaActors",
-      pluralDisplayName: "kotobaActors",
+      apiName: "frameworks",
+      displayName: "frameworks",
+      pluralDisplayName: "frameworks",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKotobaActor,
+    object: objComplianceFramework,
     metadata: {
-      apiName: "hostSubdomain",
-      displayName: "hostSubdomain",
-      pluralDisplayName: "hostSubdomain",
+      apiName: "descriptor",
+      displayName: "descriptor",
+      pluralDisplayName: "descriptor",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDeploysWorker = defineLink({
-  apiName: "deploysWorker",
+export const linkDomainHasWorker = defineLink({
+  apiName: "domainHasWorker",
   one: {
-    object: objKyberSubdomain,
+    object: objFunctionalDomain,
     metadata: {
-      apiName: "workerActors",
-      displayName: "workerActors",
-      pluralDisplayName: "workerActors",
+      apiName: "workers",
+      displayName: "workers",
+      pluralDisplayName: "workers",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCloudflareWorkerActor,
+    object: objWorkerActor,
     metadata: {
-      apiName: "deployingSubdomain",
-      displayName: "deployingSubdomain",
-      pluralDisplayName: "deployingSubdomain",
+      apiName: "domain",
+      displayName: "domain",
+      pluralDisplayName: "domain",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRendersView = defineLink({
-  apiName: "rendersView",
+export const linkWorkerEmitsToActor = defineLink({
+  apiName: "workerEmitsToActor",
   one: {
-    object: objKyberSubdomain,
+    object: objWorkerActor,
     metadata: {
-      apiName: "appViews",
-      displayName: "appViews",
-      pluralDisplayName: "appViews",
+      apiName: "targetActors",
+      displayName: "targetActors",
+      pluralDisplayName: "targetActors",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSvelteAppView,
+    object: objKyberActor,
     metadata: {
-      apiName: "renderingSubdomain",
-      displayName: "renderingSubdomain",
-      pluralDisplayName: "renderingSubdomain",
+      apiName: "sourceWorker",
+      displayName: "sourceWorker",
+      pluralDisplayName: "sourceWorker",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkClassifiesBlueprint = defineLink({
-  apiName: "classifiesBlueprint",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kyberPortalGovernanceToRepositoryAnchor",
   one: {
-    object: objBlueprintDefinition,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "classifiedSubdomains",
-      displayName: "classifiedSubdomains",
-      pluralDisplayName: "classifiedSubdomains",
+      apiName: "kyberPortalGovernanceGovernedRecords",
+      displayName: "kyberPortalGovernanceGovernedRecords",
+      pluralDisplayName: "kyberPortalGovernanceGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKyberSubdomain,
+    object: objKotodamaDescriptor,
     metadata: {
-      apiName: "classifyingBlueprint",
-      displayName: "classifyingBlueprint",
-      pluralDisplayName: "classifyingBlueprint",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionActivateKotodamaDescriptor = defineCreateObjectAction({
+export const linkToCanonicalParent = defineLink({
+  apiName: "kyberPortalGovernanceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kyberPortalGovernanceDomainItems",
+      displayName: "kyberPortalGovernanceDomainItems",
+      pluralDisplayName: "kyberPortalGovernanceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKotodamaDescriptor,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterKotodamaDescriptor = defineCreateObjectAction({
   objectType: objKotodamaDescriptor,
-  apiName: "activate-kotodama-descriptor",
-  displayName: "Activate Kotodama Descriptor",
-  description: "Sets the isActive property of a Kotodama governance descriptor to true, enabling it to influence portal behavior for its associated subdomain.",
+  apiName: "register-kotodama-descriptor",
+  displayName: "Register Kotodama Descriptor",
+  description: "Registers a new kotodama.jsonld governance descriptor into the ontology, validating domain slug and framework references.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    subdomain: reqStr(),
-    descriptorType: reqStr(),
+    domainSlug: reqStr(),
     frameworkName: reqStr(),
+    roleCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,17 +463,17 @@ export const actionActivateKotodamaDescriptor = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterKotobaActor = defineCreateObjectAction({
-  objectType: objKotobaActor,
-  apiName: "register-kotoba-actor",
-  displayName: "Register Kotoba Actor",
-  description: "Registers a new Kotoba knowledge-graph actor by validating its PDS endpoint connectivity and initializing entity, event, and report counters.",
+export const actionPromoteGovernanceRole = defineCreateObjectAction({
+  objectType: objGovernanceRole,
+  apiName: "promote-governance-role",
+  displayName: "Promote Governance Role",
+  description: "Advances a governance role's responsibility level and optionally binds an agent system prompt.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    actorName: reqStr(),
-    pdsEndpoint: reqStr(),
-    entityCount: reqInt(),
+    roleName: reqStr(),
+    responsibilityLevel: reqInt(),
+    agentPromptBound: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,17 +482,17 @@ export const actionRegisterKotobaActor = defineCreateObjectAction({
   },
 });
 
-export const actionProvisionWorkerActor = defineCreateObjectAction({
-  objectType: objCloudflareWorkerActor,
-  apiName: "provision-worker-actor",
-  displayName: "Provision Worker Actor",
-  description: "Provisions a Cloudflare Worker actor by verifying SDK compatibility, configuring XRPC command handlers, and validating heartbeat and firehose subscriptions.",
+export const actionToggleEgressPermission = defineCreateObjectAction({
+  objectType: objWorkerActor,
+  apiName: "toggle-egress-permission",
+  displayName: "Toggle Egress Permission",
+  description: "Sets or clears the Green-Cross ADR-2608130100 egress posture flag on a Cloudflare Worker actor.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    workerName: reqStr(),
     sourceLines: reqInt(),
-    sdkVersion: reqStr(),
+    xrpcCommandCount: reqInt(),
+    buildableInRepo: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,17 +501,17 @@ export const actionProvisionWorkerActor = defineCreateObjectAction({
   },
 });
 
-export const actionValidateSvelteView = defineCreateObjectAction({
-  objectType: objSvelteAppView,
-  apiName: "validate-svelte-view",
-  displayName: "Validate Svelte View",
-  description: "Runs dependency resolution checks on a Svelte application view to determine whether it can be installed standalone or requires the monorepo context.",
+export const actionActivateKotobaActor = defineCreateObjectAction({
+  objectType: objKyberActor,
+  apiName: "activate-kotoba-actor",
+  displayName: "Activate Kotoba Actor",
+  description: "Enables firehose subscription and records the initial heartbeat timestamp for a knowledge-graph actor.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    viewName: reqStr(),
-    subdomain: reqStr(),
-    hasTailwind: reqBool(),
+    actorType: reqStr(),
+    pdsRecordCount: reqInt(),
+    firehoseEnabled: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,36 +520,17 @@ export const actionValidateSvelteView = defineCreateObjectAction({
   },
 });
 
-export const actionDeactivateSubdomain = defineCreateObjectAction({
-  objectType: objKyberSubdomain,
-  apiName: "deactivate-subdomain",
-  displayName: "Deactivate Subdomain",
-  description: "Sets the isActive property of a Kyber portal subdomain to false, suspending all associated descriptors, actors, workers, and views.",
+export const actionAuditComplianceFramework = defineCreateObjectAction({
+  objectType: objComplianceFramework,
+  apiName: "audit-compliance-framework",
+  displayName: "Audit Compliance Framework",
+  description: "Records a new audit timestamp and re-validates execution mode and egress policy against current descriptors.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    subdomainName: reqStr(),
-    displayName: reqStr(),
-    extractionSuffix: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionReclassifyBlueprint = defineCreateObjectAction({
-  objectType: objBlueprintDefinition,
-  apiName: "reclassify-blueprint",
-  displayName: "Reclassify Blueprint",
-  description: "Updates the ISIC Rev.5 classification code on a blueprint definition after re-validation against the cloud-itonami/app-itonami-org-un-isic registry.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    blueprintId: reqStr(),
-    blueprintName: reqStr(),
-    isicRev5Code: reqStr(),
+    frameworkName: reqStr(),
+    validationRequired: reqBool(),
+    egressPolicy: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

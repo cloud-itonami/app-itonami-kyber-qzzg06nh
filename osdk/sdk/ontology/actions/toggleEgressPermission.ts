@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace provisionWorkerActor {
+export namespace toggleEgressPermission {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    buildableInRepo: {
+      displayName: 'BuildableInRepo';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    deploymentTarget: {
+      displayName: 'DeploymentTarget';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,28 +59,16 @@ export namespace provisionWorkerActor {
       nullable: false;
       type: 'string';
     };
-    handlesFirehose: {
-      displayName: 'HandlesFirehose';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    handlesHeartbeat: {
-      displayName: 'HandlesHeartbeat';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    handlesXrpc: {
-      displayName: 'HandlesXrpc';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    sdkVersion: {
-      displayName: 'SdkVersion';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     sourceLines: {
@@ -83,19 +89,25 @@ export namespace provisionWorkerActor {
       nullable: false;
       type: 'string';
     };
-    workerName: {
-      displayName: 'WorkerName';
+    xrpcCommandCount: {
+      displayName: 'XrpcCommandCount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
   };
 
   /**
-   * Provisions a Cloudflare Worker actor by verifying SDK compatibility, configuring XRPC command handlers, and validating heartbeat and firehose subscriptions.
+   * Sets or clears the Green-Cross ADR-2608130100 egress posture flag on a Cloudflare Worker actor.
    */
   export interface Params {
+    readonly buildableInRepo: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deploymentTarget?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,13 +117,9 @@ export namespace provisionWorkerActor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly handlesFirehose?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly handlesHeartbeat?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly handlesXrpc?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly sdkVersion: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourceLines: ActionParam.PrimitiveType<'integer'>;
 
@@ -119,75 +127,76 @@ export namespace provisionWorkerActor {
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly workerName: ActionParam.PrimitiveType<'string'>;
+    readonly xrpcCommandCount: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Provisions a Cloudflare Worker actor by verifying SDK compatibility, configuring XRPC command handlers, and validating heartbeat and firehose subscriptions.
+     * Sets or clears the Green-Cross ADR-2608130100 egress posture flag on a Cloudflare Worker actor.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: provisionWorkerActor.Params,
+      args: toggleEgressPermission.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<provisionWorkerActor.Params>,
+      args: ReadonlyArray<toggleEgressPermission.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Provisions a Cloudflare Worker actor by verifying SDK compatibility, configuring XRPC command handlers, and validating heartbeat and firehose subscriptions.
+ * Sets or clears the Green-Cross ADR-2608130100 egress posture flag on a Cloudflare Worker actor.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} buildableInRepo
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [deploymentTarget]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [handlesFirehose]
- * @param {ActionParam.PrimitiveType<"boolean">} [handlesHeartbeat]
- * @param {ActionParam.PrimitiveType<"boolean">} [handlesXrpc]
- * @param {ActionParam.PrimitiveType<"string">} sdkVersion
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} sourceLines
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} workerName
+ * @param {ActionParam.PrimitiveType<"integer">} xrpcCommandCount
  */
-export interface provisionWorkerActor extends ActionDefinition<provisionWorkerActor.Signatures> {
+export interface toggleEgressPermission extends ActionDefinition<toggleEgressPermission.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'provisionWorkerActor';
-    description: 'Provisions a Cloudflare Worker actor by verifying SDK compatibility, configuring XRPC command handlers, and validating heartbeat and firehose subscriptions.';
-    displayName: 'Provision Worker Actor';
+    apiName: 'toggleEgressPermission';
+    description: 'Sets or clears the Green-Cross ADR-2608130100 egress posture flag on a Cloudflare Worker actor.';
+    displayName: 'Toggle Egress Permission';
     modifiedEntities: {
-      CloudflareWorkerActor: {
+      WorkerActor: {
         created: true;
         modified: false;
       };
     };
-    parameters: provisionWorkerActor.ParamsDefinition;
-    rid: 'ri.action.provision-worker-actor';
+    parameters: toggleEgressPermission.ParamsDefinition;
+    rid: 'ri.action.toggle-egress-permission';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'provision-worker-actor';
+    unsanitizedApiName: 'toggle-egress-permission';
 
-    signatures: provisionWorkerActor.Signatures;
+    signatures: toggleEgressPermission.Signatures;
   };
-  apiName: 'provisionWorkerActor';
+  apiName: 'toggleEgressPermission';
   type: 'action';
-  unsanitizedApiName: 'provision-worker-actor';
+  unsanitizedApiName: 'toggle-egress-permission';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const provisionWorkerActor: provisionWorkerActor = {
-  apiName: 'provisionWorkerActor',
+export const toggleEgressPermission: toggleEgressPermission = {
+  apiName: 'toggleEgressPermission',
   type: 'action',
-  unsanitizedApiName: 'provision-worker-actor',
+  unsanitizedApiName: 'toggle-egress-permission',
   osdkMetadata: $osdkMetadata,
 };
